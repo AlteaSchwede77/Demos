@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tower Defense Game</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 0; }
+        canvas { display: block; margin: auto; background: #fff; border: 1px solid #ccc; }
+        #score { position: absolute; top: 20px; left: 20px; font-size: 24px; }
+        #upgrade { position: absolute; top: 20px; right: 20px; }
+    </style>
+</head>
+<body>
+    <div id="score">Score: 0</div>
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+    <button id="upgrade">Upgrade Tower</button>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        let score = 0;
+        let wave = 1;
+        let towerLevel = 1;
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            // Draw tower
+            ctx.fillStyle = 'blue';
+            ctx.fillRect(375, 500, 50, 50);
+            // Draw enemies
+            ctx.fillStyle = 'red';
+            ctx.fillRect(100 * wave, 0, 50, 50);
+
+            if (wave < 10) {
+                wave += 0.01;
+            } else {
+                wave = 1;
+            }
+
+            score += towerLevel;
+            document.getElementById('score').innerText = 'Score: ' + Math.floor(score);
+
+            requestAnimationFrame(draw);
+        }
+
+        document.getElementById('upgrade').addEventListener('click', function() {
+            towerLevel++;
+            alert('Tower upgraded! Current level: ' + towerLevel);
+        });
+
+        draw();
+    </script>
+</body>
+</html>
